@@ -4,7 +4,9 @@
 
 <br>
 
-**[Essayer maintenant](https://coach-live-khalil.pages.dev)** &nbsp;·&nbsp; rien à installer, sans compte, gratuit
+## 👉 [coach-live-khalil.pages.dev](https://coach-live-khalil.pages.dev)
+
+**Ouvre le lien sur ton téléphone et entraîne-toi.** Rien à installer, sans compte, gratuit.
 
 [English](README.md)
 

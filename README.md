@@ -4,7 +4,9 @@
 
 <br>
 
-**[Try it now](https://coach-live-khalil.pages.dev)** &nbsp;·&nbsp; nothing to install, no account, free
+## 👉 [coach-live-khalil.pages.dev](https://coach-live-khalil.pages.dev)
+
+**Open the link on your phone and start training.** Nothing to install, no account, free.
 
 [![Live demo](https://img.shields.io/badge/demo-live-b84e31?style=flat-square)](https://coach-live-khalil.pages.dev)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-000000?style=flat-square)](LICENSE)
