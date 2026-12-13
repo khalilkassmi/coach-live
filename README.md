@@ -17,7 +17,11 @@
 
 Put your phone on the floor, pick an exercise and train. Coach Live watches you through the camera, **counts your reps, scores each one out of 100 and tells you what to fix, out loud**. It runs entirely in the browser: the video never leaves your device.
 
-▶ **41-second demo with sound:** [English](docs/demo-en.mp4) · [Français](docs/demo-fr.mp4)
+## Demo
+
+41 seconds, turn the sound on to hear the coach.
+
+https://github.com/user-attachments/assets/35cc3977-f192-436d-b277-3e09e34ae735
 
 ## What it does
 

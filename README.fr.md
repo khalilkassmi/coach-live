@@ -12,7 +12,11 @@
 
 Pose ton téléphone au sol, choisis un exercice et entraîne-toi. Coach Live te regarde par la caméra, **compte tes répétitions, note chacune sur 100 et te dit à voix haute quoi corriger**. Tout tourne dans le navigateur : la vidéo ne quitte jamais ton appareil.
 
-▶ **Démo de 41 secondes avec le son :** [Français](docs/demo-fr.mp4) · [English](docs/demo-en.mp4)
+## Démo
+
+41 secondes, mets le son pour entendre le coach.
+
+https://github.com/user-attachments/assets/17256ea1-977f-4908-b602-e68e7a52839b
 
 ## Ce que fait l'app
 
