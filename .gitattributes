@@ -1,0 +1,11 @@
+* text=auto
+*.webp binary
+*.png binary
+*.mp4 binary
+*.wasm binary
+*.task binary
+*.woff2 binary
+*.jar binary
+gradlew text eol=lf
+web/vendor/** linguist-vendored
+mobile/android/gradlew* linguist-vendored

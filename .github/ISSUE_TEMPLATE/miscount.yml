@@ -1,0 +1,27 @@
+name: Wrong count or score
+description: An exercise counts badly, scores badly or does not start.
+title: "[Miscount] "
+labels: [accuracy]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! These reports are what makes the thresholds better. French or English, as you like.
+  - type: input
+    id: exercise
+    attributes: { label: Exercise, placeholder: Push-ups }
+    validations: { required: true }
+  - type: input
+    id: counts
+    attributes: { label: Reps you did / reps counted, placeholder: "12 done, 9 counted" }
+    validations: { required: true }
+  - type: dropdown
+    id: view
+    attributes: { label: Camera position, options: [Side-on, Facing me, In between, Moving camera] }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Device and browser, placeholder: "iPhone 13, Safari" }
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes: { label: Anything else, description: "The report's “Export JSON” file helps a lot (numbers only, no image). Only attach a video if you are fine with it being public." }

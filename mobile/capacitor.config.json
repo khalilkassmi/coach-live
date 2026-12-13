@@ -1,0 +1,11 @@
+{
+  "appId": "tn.coachlive.app",
+  "appName": "Coach Live",
+  "webDir": "www",
+  "backgroundColor": "#dbdbdb",
+  "android": { "minWebViewVersion": 91 },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SystemBars": { "style": "LIGHT", "initialViewportFitValueHint": "cover" }
+  }
+}

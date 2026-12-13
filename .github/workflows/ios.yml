@@ -1,0 +1,82 @@
+# Compile Coach Live pour iPhone sur un Mac de GitHub (Capacitor 9 demande Xcode 27), puis l'essaie dans le simulateur.
+# Se lance à la main : onglet Actions > iOS > Run workflow.
+# Résultat à télécharger en bas de la page du run :
+#   coach-live-ios     -> CoachLive-<version>-non-signe.ipa (à signer avant de l'installer sur un iPhone)
+#   coach-live-essai   -> essai.json et captures : l'app analyse une vidéo de 5 répétitions dans le simulateur
+# Run rouge à l'étape « Essai » : l'app se compile, mais elle n'a pas compté 5 répétitions.
+name: iOS
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: mobile
+
+jobs:
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Préparer la page web
+        run: npm run web
+      - name: Relier les plugins au projet iOS
+        run: npx cap sync ios
+      - name: Compiler pour iPhone (sans signature)
+        run: |
+          set -eo pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build > ipa.log 2>&1 \
+            || { grep -E 'error:|fatal' ipa.log | head -40; tail -30 ipa.log; exit 1; }
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/Build/Products/Release-iphoneos/App.app build/ipa/Payload/
+          (cd build/ipa && zip -qry "../CoachLive-$(node -p "require('../../package.json').version")-non-signe.ipa" Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coach-live-ios
+          path: mobile/build/*.ipa
+          if-no-files-found: error
+          retention-days: 7
+      - name: Compiler la version d'essai pour le simulateur
+        run: |
+          set -eo pipefail
+          node essai/preparer.mjs
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO build > sim.log 2>&1 \
+            || { grep -E 'error:|fatal' sim.log | head -40; tail -30 sim.log; exit 1; }
+      - name: Essai dans le simulateur iPhone
+        run: |
+          set -eo pipefail
+          mkdir -p build/essai
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          d = [x for v in json.load(sys.stdin)['devices'].values() for x in v if x['name'].startswith('iPhone')]
+          print(next((x for x in d if x['name'] == 'iPhone 17'), d[0])['udid'])")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/sim/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" tn.coachlive.app
+          sleep 8
+          xcrun simctl io "$UDID" screenshot build/essai/ouverture.png
+          sleep 25
+          xcrun simctl io "$UDID" screenshot build/essai/analyse.png
+          DOSSIER=$(xcrun simctl get_app_container "$UDID" tn.coachlive.app data)
+          for i in $(seq 1 60); do [ -s "$DOSSIER/Documents/essai.json" ] && break; sleep 5; done
+          sleep 2
+          xcrun simctl io "$UDID" screenshot build/essai/resultat.png
+          cp "$DOSSIER/Documents/essai.json" build/essai/
+          cat build/essai/essai.json
+          python3 -c "import json, sys; sys.exit(0 if json.load(open('build/essai/essai.json'))['ok'] else 1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coach-live-essai
+          path: mobile/build/essai
+          if-no-files-found: ignore
+          retention-days: 7
